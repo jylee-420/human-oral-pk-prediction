@@ -3,7 +3,7 @@
 ## Main-text figures
 
 The seven numbered figures were matched against the images embedded in the
-submitted manuscript file. Figures 5 and 6 are byte-identical to the files
+submitted manuscript file. Figures 5 and 6 are byte-identical to the PNG files
 released here, because the manuscript builder inserted exactly these PNGs.
 Figures 1–4 were inserted into Word at submission and re-encoded by it, so they
 match in content but not byte for byte; the match was confirmed by comparing
@@ -16,8 +16,8 @@ rendering, against ≥ 0.04 for the nearest alternative).
 | Figure 2 — model family and representation benchmark | `figures/fig02_benchmark.png` (upper, R²log) and `figures/fig02_benchmark_gmfe.png` (lower, GMFE) | `build/build_02.py` → `02_predict.ipynb` | content |
 | Figure 3 — scaffold out-of-fold parity | `figures/fig02_parity.png` | `build/build_02.py` | content (pixel-identical rendering) |
 | Figure 4 — representative well-predicted profiles | `figures/fig02_best_cases.png` | `build/build_02.py` | content |
-| Figure 5 — restricted AUClast and Cmax, direct vs profile-based | `figures/revision/fig05_parameter_recovery_restricted.{png,pdf}` | `figures/revision/make_revised_main_figures.py`, from `revision/Restricted_AUClast/` | **byte-identical** |
-| Figure 6 — compound-level data efficiency | `figures/revision/fig06_data_efficiency_revised.{png,pdf}` | `figures/revision/make_revised_main_figures.py`, from `revision/Data_Efficiency_907/` | **byte-identical** |
+| Figure 5 — restricted AUClast and Cmax, direct vs profile-based | `figures/revision/fig05_parameter_recovery_restricted.{png,pdf}` | `figures/revision/make_revised_main_figures.py`, from `revision/Restricted_AUClast/` | **byte-identical (PNG)** |
+| Figure 6 — compound-level data efficiency | `figures/revision/fig06_data_efficiency_revised.{png,pdf}` | `figures/revision/make_revised_main_figures.py`, from `revision/Data_Efficiency_907/` | **byte-identical (PNG)** |
 | Figure 7 — magnitude–shape decomposition and factorized reconstruction | `figures/fig03_factorization.png`; panel A values in `results/table03_decomposition.csv`, panel B values in `results/table03_factorization.csv` | `build/build_03.py` → `03_factorize.ipynb` | **numbers only** — the printed figure was restyled for publication (different colours and panel labels) and is not reproduced by the repository code as drawn |
 
 The table-of-contents graphic is a hand-drawn schematic. It is not produced by
@@ -31,8 +31,8 @@ are released as produced.
 
 ## Supporting Information figures
 
-All six regenerate byte-identical with
-`python figures/revision/make_si_figures.py`.
+All six regenerate with `python figures/revision/make_si_figures.py`:
+the eight PNG files come out **byte-identical** to the released ones; the eight PDF files differ only in the PDF `CreationDate` timestamp they embed (5–7 bytes each) and are identical once that field is normalized.
 
 | Figure | File | Reads |
 |---|---|---|

@@ -5,7 +5,10 @@ repository separates them deliberately.
 
 * **Prediction-level reproduction** — recompute the reported metrics, tables
   and figures from the stored out-of-fold predictions. Needs nothing but a
-  checkout and a few seconds of CPU. Everything in this tier has been run.
+  checkout and a few seconds of CPU. Everything in this tier has been run, with
+  one exception noted below: `C6_verification.py` contains a single **optional**
+  check that opens the Supplementary Data workbook, which is not redistributed,
+  and that check cannot pass from a plain checkout.
 * **Full retraining** — refit the models and regenerate the predictions
   themselves. Needs the upstream source files and, for the learning curve,
   hours of CPU. **This tier has not been re-executed for the release**, and
@@ -13,7 +16,7 @@ repository separates them deliberately.
 
 ---
 
-## Tier 1 — prediction-level reproduction (verified)
+## Tier 1 — prediction-level reproduction (run; one optional check cannot run)
 
 ```bash
 conda env create -f environment.yml && conda activate human-oral-pk
@@ -30,8 +33,8 @@ What was observed when these were run from a clean copy on 2026-12-09:
 | Command | Result |
 |---|---|
 | `scripts/reproduce_key_metrics.py` | 112 checks, **112 passed** (tolerance 1e-6). Covers the restricted-endpoint GMFEs, the five learning-curve fractions, the ranking correlations, the half-life horizon comparison and the prediction-grid sensitivity. |
-| `revision/C6/C6_verification.py` | 28 checks, **27 passed, 1 failed**. The failure is the one check that opens the Supplementary Data workbook, which is not redistributed here; it reports `FileNotFoundError`. Everything else passes, including the re-derivation of the dose-normalized target from `profiles_clean.parquet` and the reconstruction of the scaffold folds from SMILES with `utils.scaffold_folds`. |
-| the two figure scripts | all eight figures regenerated **byte-identical** to the released PNG and PDF files. |
+| `revision/C6/C6_verification.py` | 28 checks, **27 passed, 1 reported as failed**. That one is **optional**: it opens `submit/Lee_Kim_JMC_Supplementary_Data.xlsx` to compare the released workbook against the parquet, and the workbook is not redistributed, so the script records `FileNotFoundError`. It is expected to report a failure on any plain checkout and does not indicate a problem with the released data. The other 27 pass, including the re-derivation of the dose-normalized target from `profiles_clean.parquet` and the reconstruction of the scaffold folds from SMILES with `utils.scaffold_folds`. |
+| the two figure scripts | all eight figures regenerated: the eight PNG files come out **byte-identical** to the released ones; the eight PDF files differ only in the PDF `CreationDate` timestamp they embed (5–7 bytes each) and are identical once that field is normalized. |
 
 ## Tier 2 — re-running the analyses from the stored models
 
@@ -54,11 +57,13 @@ not assert that they reproduce their stored outputs bit for bit.
 
 | Script | Models fitted | Notes |
 |---|---|---|
-| `revision/Restricted_AUClast/restricted_auclast_verification.py` | **15** — 5 scaffold folds × {direct AUCrest, direct Cmaxrest, pointwise} | Overwrites `revision/Restricted_AUClast/models/`. Everything else in Tier 2 reloads those files, so retraining here propagates. |
+| `revision/Restricted_AUClast/restricted_auclast_verification.py` | **15** — 5 scaffold folds × {direct AUCrest, direct Cmaxrest, pointwise} | Overwrites `revision/Restricted_AUClast/models/`, which ships with exactly those **15 boosters** (`pointwise_fold0…4.txt`, `direct_AUCrest_fold0…4.txt`, `direct_Cmaxrest_fold0…4.txt`). Everything else in Tier 2 reloads those files, so retraining here propagates. |
 | `revision/Data_Efficiency_907/data_efficiency_907.py` | **120** — 4 subsampled fractions {10, 20, 35, 60 %} × 5 folds × 2 seeds × 3 models | The 100 % condition reuses the stored boosters instead of refitting, so the learning curve costs 120 fits and not 150. |
 | `run_pipeline.py` | the original pipeline | Regenerates the ten notebooks from `build/` and executes them in order. **It takes no arguments and starts immediately.** It fails at `01_dataset.ipynb` without `mmpk_graph_extract.xlsx`, which is not redistributed. |
 
-Total across the revision analyses: **135 model fits**.
+Total across the revision analyses: **135 model fits**. None of them was
+re-executed for this release, and no claim of an independently verified full
+retraining is made anywhere in this repository.
 
 ### Why bit-level agreement is not promised
 
@@ -102,14 +107,21 @@ with the `pkr` package; **the R and `pkr` versions were not recorded either.**
 | Global | `config.SEED = 42`; each `build/build_NN.py` calls `np.random.seed(C.SEED)` at the top |
 | Random folds | `KFold(shuffle=True, random_state=42)` in `utils.random_folds` |
 | Scaffold folds | deterministic given SMILES (`utils.scaffold_folds`); the assignment is stored in `compound_meta.parquet` and re-derivable — `C6_verification.py` checks this |
-| Learning-curve subsets | `np.random.RandomState(100 * seed + fold)` with `seed ∈ {0, 1}` and `fold ∈ {0…4}`; one `rng.choice` draw is shared by all three models of a condition, so they see the identical training set. The realized subsets are released in `revision/Data_Efficiency_907/learning_curve_subsets.csv` (16,310 rows). |
+| Learning-curve subsets | `np.random.RandomState(100 * seed + fold)` with `seed ∈ {0, 1}` and `fold ∈ {0…4}`; one `rng.choice` draw is shared by all three models of a condition, so they see the identical training set. The realized subsets are released in `revision/Data_Efficiency_907/learning_curve_subsets.csv` (**16,328 rows**; columns `frac`, `seed`, `fold`, `train_compound_id`). |
 | Bootstrap | `np.random.RandomState(42)`, 3,000 compound-level paired replicates everywhere except the magnitude–shape difference, which used 2,000 (`build/build_03.py`) |
 | LightGBM | **no random state**, by design — see above |
 
 ### LightGBM hyperparameters
 
-From `results/best_params.json`, selected once by Optuna on the pointwise task
-and then held fixed everywhere:
+From `results/best_params.json`. Selected **once**, in `build/build_02.py`, by
+Optuna (TPE sampler, 30 trials, seed 42) minimizing RMSLE on a single held-out
+validation fold of an independent random compound-level split of all 907
+compounds (`utils.random_folds(..., n_splits = 5, seed = SEED + 1)`, fold 0
+held out). The result is then held fixed for every model in the study. **No
+nested hyperparameter optimization was performed inside the outer scaffold
+folds**, and because the inner split is random over the whole compound set, the
+compounds used for selection overlap the outer scaffold test folds; see
+"Known limitations" in `README.md`.
 
 ```
 n_estimators       450

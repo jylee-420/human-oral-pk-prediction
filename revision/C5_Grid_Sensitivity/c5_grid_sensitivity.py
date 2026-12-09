@@ -1,8 +1,8 @@
 """
-c5_grid_sensitivity.py -- Task 05 / Reviewer Comment 5
+c5_grid_sensitivity.py -- revision analysis C5
 Prediction-grid resolution sensitivity of PK parameter recovery (907 compounds).
 
-Reviewer 5 asks how much PK parameter recovery changes when the prediction grid
+Question addressed: how much PK parameter recovery changes when the prediction grid
 carries 8, 12 or 16 logarithmically spaced nodes instead of the 12 nodes used in
 the submitted work.
 
@@ -72,7 +72,7 @@ import lightgbm as lgb  # noqa: E402
 # --- conditions and criteria, fixed before any prediction is scored --------
 T_CAP = C.QC_MAX_TIME_H        # 72.0 h
 GRID_TMIN = C.GRID_TMIN        # 0.25 h
-NODE_COUNTS = (8, 12, 16)      # the three conditions the reviewer named
+NODE_COUNTS = (8, 12, 16)      # the three grid conditions evaluated
 BASELINE_N = C.GRID_N          # 12, the submitted setting
 MIN_TERM_PTS = 3               # Task 04's terminal-fit minimum
 MIN_ADJ_R2 = 0.90              # Task 04's operational quality criterion

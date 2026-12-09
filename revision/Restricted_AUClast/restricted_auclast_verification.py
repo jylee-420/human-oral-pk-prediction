@@ -166,16 +166,12 @@ if (~coh.included).any():
     print(coh.loc[~coh.included, "exclusion_reason"].value_counts().to_string())
 chk("cohort criteria evaluated before any model fit", True, f"{len(IDS)} compounds")
 
-# overlap with the Task 02-A fixed 24 h cohort (read-only comparison)
-prev = HERE.parent / "Matched_Endpoint" / "matched_endpoint_cohort.csv"
-prev_inc = set()
-if prev.exists():
-    pc = pd.read_csv(prev, index_col=0)
-    prev_inc = set(pc.index[pc["included"].astype(bool)])
-    now_inc = set(IDS)
-    print(f"  Task 02-A cohort {len(prev_inc)} | kept {len(prev_inc & now_inc)} | "
-          f"dropped {len(prev_inc - now_inc)} | newly added {len(now_inc - prev_inc)}")
-coh["in_task02A_cohort"] = coh.index.isin(prev_inc)
+# PUBLIC-RELEASE MODIFICATION (2026-12-09): the original script also compared
+# this cohort with the cohort of an earlier, superseded fixed-interval analysis
+# and recorded the overlap in an `in_task02A_cohort` column.  That analysis is
+# not part of the published work and is not released, so the comparison and the
+# column were removed here.  Nothing downstream reads either one, and no
+# reported value changes.  See docs/CHANGES_FROM_ORIGINAL_CODE.md.
 
 # ---------------------------------------------------------------------------
 # 3. Observed endpoints from the raw profiles
@@ -488,7 +484,5 @@ print(f"\nchecks: {len(checks)} run, {nf} failed")
 print("reference, different endpoint and/or cohort -- NOT a performance comparison:")
 print("  original submission (AUClast 0->tlast, n=906): direct 4.76 / profile 4.22 ; "
       "Cmax direct 3.71 / profile 3.41")
-print("  Task 02-A (AUC 0-24 h, n=613): direct 4.033 / profile 3.502 ; "
-      "Cmax direct 3.627 / profile 3.320")
 print("\nwrote:", ", ".join(sorted(p.name for p in HERE.glob("restricted_auclast_*.csv"))),
       f"| {len(list(MODELS.glob('*.txt')))} model files in {MODELS.name}/")

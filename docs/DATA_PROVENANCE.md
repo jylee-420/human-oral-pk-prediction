@@ -38,8 +38,16 @@ granted by the authors over the curated tables extends to those publications.
 digitized profiles with `pkr::NCA()`, using the same engine and settings as the
 tool the original extraction was performed with (`adm = "Extravascular"`,
 `uTime = "h"`, `uConc = "ug/L"`, `uDose = "mg"`; ng/mL ≡ µg/L, so AUC comes out
-in ng·h/mL). Both integration rules were run: linear-up/log-down (`Linear`) and
-log trapezoidal (`Log`).
+in ng·h/mL).
+
+The script was run twice, as `Rscript nca/run_nca.R Linear` and
+`... Log`, producing `nca_linear.csv` and `nca_log.csv`. **The `Linear` output
+is the observed reference used throughout the paper**, which describes the
+observed curves as integrated with the linear trapezoidal rule over their full
+range; the linear-up / logarithmic-down rule mentioned in the initial
+submission applied only to predicted curves. No released script reads
+`nca_log.csv`. The restricted-endpoint analyses in `revision/` apply the plain
+linear trapezoidal rule on both the observed and the predicted side.
 
 ## Endpoint definitions changed during review
 

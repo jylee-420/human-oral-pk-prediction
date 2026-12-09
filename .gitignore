@@ -1,181 +1,72 @@
-# Byte-compiled / optimized / DLL files
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
 __pycache__/
 *.py[cod]
-*$py.class
-
-# C extensions
 *.so
-
-# Distribution / packaging
-.Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-share/python-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-MANIFEST
-
-# PyInstaller
-#  Usually these files are written by a python script from a template
-#  before PyInstaller builds the exe, so as to inject date/other infos into it.
-*.manifest
-*.spec
-
-# Installer logs
-pip-log.txt
-pip-delete-this-directory.txt
-
-# Unit test / coverage reports
-htmlcov/
-.tox/
-.nox/
-.coverage
-.coverage.*
-.cache
-nosetests.xml
-coverage.xml
-*.cover
-*.py,cover
-.hypothesis/
+.ipynb_checkpoints/
 .pytest_cache/
-cover/
-
-# Translations
-*.mo
-*.pot
-
-# Django stuff:
-*.log
-local_settings.py
-db.sqlite3
-db.sqlite3-journal
-
-# Flask stuff:
-instance/
-.webassets-cache
-
-# Scrapy stuff:
-.scrapy
-
-# Sphinx documentation
-docs/_build/
-
-# PyBuilder
-.pybuilder/
-target/
-
-# Jupyter Notebook
-.ipynb_checkpoints
-
-# IPython
-profile_default/
-ipython_config.py
-
-# pyenv
-#   For a library or package, you might want to ignore these files since the code is
-#   intended to run in multiple environments; otherwise, check them in:
-# .python-version
-
-# pipenv
-#   According to pypa/pipenv#598, it is recommended to include Pipfile.lock in version control.
-#   However, in case of collaboration, if having platform-specific dependencies or dependencies
-#   having no cross-platform support, pipenv may install dependencies that don't work, or not
-#   install all needed dependencies.
-#Pipfile.lock
-
-# UV
-#   Similar to Pipfile.lock, it is generally recommended to include uv.lock in version control.
-#   This is especially recommended for binary packages to ensure reproducibility, and is more
-#   commonly ignored for libraries.
-#uv.lock
-
-# poetry
-#   Similar to Pipfile.lock, it is generally recommended to include poetry.lock in version control.
-#   This is especially recommended for binary packages to ensure reproducibility, and is more
-#   commonly ignored for libraries.
-#   https://python-poetry.org/docs/basic-usage/#commit-your-poetrylock-file-to-version-control
-#poetry.lock
-
-# pdm
-#   Similar to Pipfile.lock, it is generally recommended to include pdm.lock in version control.
-#pdm.lock
-#   pdm stores project-wide configurations in .pdm.toml, but it is recommended to not include it
-#   in version control.
-#   https://pdm.fming.dev/latest/usage/project/#working-with-version-control
-.pdm.toml
-.pdm-python
-.pdm-build/
-
-# PEP 582; used by e.g. github.com/David-OConnor/pyflow and github.com/pdm-project/pdm
-__pypackages__/
-
-# Celery stuff
-celerybeat-schedule
-celerybeat.pid
-
-# SageMath parsed files
-*.sage.py
-
-# Environments
-.env
-.venv
-env/
-venv/
-ENV/
-env.bak/
-venv.bak/
-
-# Spyder project settings
-.spyderproject
-.spyproject
-
-# Rope project settings
-.ropeproject
-
-# mkdocs documentation
-/site
-
-# mypy
 .mypy_cache/
-.dmypy.json
-dmypy.json
-
-# Pyre type checker
-.pyre/
-
-# pytype static type analyzer
-.pytype/
-
-# Cython debug symbols
-cython_debug/
-
-# PyCharm
-#  JetBrains specific template is maintained in a separate JetBrains.gitignore that can
-#  be found at https://github.com/github/gitignore/blob/main/Global/JetBrains.gitignore
-#  and can be added to the global gitignore or merged into this file.  For a more nuclear
-#  option (not recommended) you can uncomment the following to ignore the entire idea folder.
-#.idea/
-
-# Ruff stuff:
 .ruff_cache/
 
-# PyPI configuration file
-.pypirc
+# ---------------------------------------------------------------------------
+# Environments and editors
+# ---------------------------------------------------------------------------
+.venv/
+venv/
+env/
+.conda/
+.python-version
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
 
-# Cursor  
-#  Cursor is an AI-powered code editor.`.cursorignore` specifies files/directories to 
-#  exclude from AI features like autocomplete and code analysis. Recommended for sensitive data
-#  refer to https://docs.cursor.com/context/ignore-files
-.cursorignore
-.cursorindexingignore
+# ---------------------------------------------------------------------------
+# Secrets — never commit any of these
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!configs/paths.env.example
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+.netrc
+credentials.json
+secrets.*
+*token*.json
+
+# ---------------------------------------------------------------------------
+# NOT ignored, although a stock Python .gitignore template would ignore them
+# ---------------------------------------------------------------------------
+# build/ in this repository is NOT packaging output.  It holds the ten scripts
+# that are the source of truth for the analysis notebooks
+# (build/build_01.py ... build_10.py plus build/_nb.py), and run_pipeline.py
+# regenerates the notebooks from them before executing anything.  A Python
+# .gitignore template contains a `build/` rule that silently drops all eleven
+# files; if such a template is ever added to this repository or to a parent
+# directory, these two lines must survive it.
+!build/
+!build/*.py
+
+# dist/, *.egg-info/ and the other packaging rules are deliberately absent for
+# the same reason: this repository is an analysis tree, not a Python package.
+
+# ---------------------------------------------------------------------------
+# Study-specific
+# ---------------------------------------------------------------------------
+# Created empty on import by config.py and repopulated by run_pipeline.py.
+# NOTE: anchored with a leading slash so that it ignores only the top-level
+# directory and NOT revision/Restricted_AUClast/models/, which holds the five
+# released fold boosters that data_efficiency_907.py reloads.
+/models/
+
+# Upstream source files, if a user places them here (not redistributed).
+/data/upstream/*.csv
+/data/upstream/*.xlsx
+!/data/upstream/README.md
+
+# Figures regenerated by a user's own run.
+/figures/revision/regenerated/

@@ -7,6 +7,8 @@ message: >-
   paper listed under preferred-citation.
 type: software
 version: 1.0.0
+repository-code: "https://github.com/jylee-420/human-oral-pk-prediction"
+url: "https://github.com/jylee-420/human-oral-pk-prediction"
 # TODO (authors): uncomment once the licence is settled; see LICENSE_PENDING.md.
 # license: MIT
 # license-url: "https://opensource.org/licenses/MIT"

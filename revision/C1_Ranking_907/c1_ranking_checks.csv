@@ -64,7 +64,6 @@ Task 02-A2 / compound_meta source files byte-identical after the run,True,
 no new model was trained (no model file written by this script),True,
 sealed manifest unchanged apart from the three long-known fig02 drifts,True,"66 artifacts, drift ['figures/fig02_benchmark.png', 'figures/fig02_benchmark_gmfe.png', 'figures/fig02_parity.png']"
 revision/C6: nothing written during this run,True,2026-12-07 12:01:30
-revision/Matched_Endpoint: nothing written during this run,True,2026-12-07 12:19:14
 revision/Restricted_AUClast: nothing written during this run,True,2026-12-07 13:08:59
 revision/Data_Efficiency_907: nothing written during this run,True,2026-12-07 13:50:20
 Task 02-A2 GMFEs read back from file (context for the report),True,AUCrest direct 4.4805 / profile 3.7086; Cmaxrest direct 3.6989 / profile 3.4182

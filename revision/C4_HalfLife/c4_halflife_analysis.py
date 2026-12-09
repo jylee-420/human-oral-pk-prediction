@@ -1,8 +1,8 @@
 """
-c4_halflife_analysis.py -- Task 04 / Reviewer Comment 4
+c4_halflife_analysis.py -- revision analysis C4
 Terminal sampling adequacy and half-life recovery on the 907-compound cohort.
 
-Reviewer 4 asks two things:
+Two questions are addressed:
   (1) how many compounds actually carry >= 3 observations in a terminal
       log-linear phase, and
   (2) whether profiles observed to 48 h recover half-life better than profiles
@@ -817,9 +817,13 @@ KNOWN = {"figures/fig02_benchmark.png", "figures/fig02_benchmark_gmfe.png",
          "figures/fig02_parity.png"}
 chk("sealed manifest unchanged apart from the three long-known fig02 drifts",
     set(drift) == KNOWN, f"{len(man['artifacts'])} artifacts, drift {sorted(drift)}")
-for folder in ["C6", "Matched_Endpoint", "Restricted_AUClast",
+# PUBLIC-RELEASE MODIFICATION (2026-12-09): the superseded fixed-interval
+# analysis folder was dropped from this list because it is not released.
+for folder in ["C6", "Restricted_AUClast",
                "Data_Efficiency_907", "C1_Ranking_907"]:
     d = STUDY / "revision" / folder
+    if not d.exists():
+        continue
     newest = max(p.stat().st_mtime for p in d.rglob("*") if p.is_file())
     chk(f"revision/{folder}: nothing written during this run",
         newest < Path(__file__).stat().st_mtime,

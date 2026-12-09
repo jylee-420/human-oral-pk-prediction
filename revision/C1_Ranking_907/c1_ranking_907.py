@@ -1,8 +1,8 @@
 """
-c1_ranking_907.py -- Task 03 / Reviewer Comment 1
+c1_ranking_907.py -- revision analysis C1
 Compound ranking and exposure prioritization on the 907-compound cohort.
 
-Question asked by Reviewer 1: given that the absolute PK-parameter errors are
+Question addressed: given that the absolute PK-parameter errors are
 several-fold, can the model still order compounds by exposure well enough to be
 of any use as a prioritization aid or an early exposure prior?
 
@@ -575,8 +575,12 @@ KNOWN = {"figures/fig02_benchmark.png", "figures/fig02_benchmark_gmfe.png",
 chk("sealed manifest unchanged apart from the three long-known fig02 drifts",
     set(drift) == KNOWN, f"{len(man['artifacts'])} artifacts, drift {sorted(drift)}")
 
-for folder in ["C6", "Matched_Endpoint", "Restricted_AUClast", "Data_Efficiency_907"]:
+# PUBLIC-RELEASE MODIFICATION (2026-12-09): the superseded fixed-interval
+# analysis folder was dropped from this list because it is not released.
+for folder in ["C6", "Restricted_AUClast", "Data_Efficiency_907"]:
     d = STUDY / "revision" / folder
+    if not d.exists():
+        continue
     newest = max(p.stat().st_mtime for p in d.rglob("*") if p.is_file())
     chk(f"revision/{folder}: nothing written during this run",
         newest < Path(__file__).stat().st_mtime,

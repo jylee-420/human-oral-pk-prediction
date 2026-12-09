@@ -7,6 +7,8 @@ Analysis code, derived data and result tables for:
 > Parameter Recovery.** Department of Bio and Brain Engineering, Korea Advanced
 > Institute of Science and Technology, Daejeon, Republic of Korea.
 
+Repository: <https://github.com/jylee-420/human-oral-pk-prediction>
+
 ---
 
 ## Research overview
@@ -25,8 +27,19 @@ same learner.
 
 The comparison is run three ways: at full data, as a function of how many
 training compounds are available, and across the resolution of the prediction
-grid. The profile-based route is the more accurate of the two at every training
-fraction, and the gap widens as training data shrink.
+grid.
+
+Under the evaluated fixed LightGBM configuration, profile-based recovery
+yielded lower mean GMFE for restricted AUClast and Cmax at all examined
+training fractions. The largest relative differences were observed at the
+smallest training fraction, where the direct-regression models produced
+constant predictions.
+
+The revised direct-versus-profile comparison covers **restricted AUClast and
+Cmax only**. Tmax and terminal half-life were re-evaluated in the same
+observation window under endpoint-specific estimation rules, but **no new
+direct-regression comparator was trained for the revised endpoints**, so only
+the profile-based route is reported for them.
 
 The study is empirical and descriptive. It does not fit a compartmental or
 physiologically based pharmacokinetic model, and it makes no mechanistic claim
@@ -65,12 +78,15 @@ The layer sizes are not interchangeable and several of them appear in the paper.
 config.py utils.py models.py _nb.py run_pipeline.py
                         the original modules, at the repository root because the
                         analysis code imports them as top-level modules
-build/build_01..10.py   source of truth for the ten notebooks
+build/build_01..10.py   source of truth for the ten notebooks, plus
+                        build/_nb.py (11 files). This is analysis source, not
+                        packaging output; see the note in .gitignore
 01_dataset.ipynb …      the executed notebooks, in order
 10_when_curve.ipynb
 revision/               the analyses added during peer review
   Restricted_AUClast/     restricted AUClast and Cmax: direct vs profile-based
-    models/               the five pointwise + ten direct fold boosters
+    models/               15 trained LightGBM boosters: 5 pointwise fold
+                          models + 10 direct models (2 endpoints x 5 folds)
   Data_Efficiency_907/    learning curves over training-set size
   C1_Ranking_907/         rank ordering and quartile recovery
   C4_HalfLife/            terminal half-life and observation horizon
@@ -147,7 +163,7 @@ tiers, and they are not equally verified:
 
 | Tier | What it does | Needs | State |
 |---|---|---|---|
-| 1 | recompute metrics, tables and figures from stored predictions | nothing but the checkout | **run and passing** |
+| 1 | recompute metrics, tables and figures from stored predictions | nothing but the checkout | **run**; every check passed except one optional check in `C6_verification.py` that needs the Supplementary Data workbook, which is not redistributed |
 | 2 | re-run the review analyses from the stored boosters, fitting nothing | the upstream `profiles.csv` (and `nca_linear.csv` for two scripts) | **not re-run for this release** |
 | 3 | refit the models — 135 fits across the revision analyses — or re-execute the original pipeline | the upstream source files, hours of CPU | **not re-run for this release** |
 
@@ -164,8 +180,8 @@ python figures/revision/make_si_figures.py             # SI Figures S1-S6
 ```
 
 Both write to `figures/revision/regenerated/`, leaving the released versions in
-place. Re-run from a clean copy on 2026-12-09, they reproduced all eight
-figures **byte-identical**.
+place. Re-run from a clean copy on 2026-12-09 they reproduced all eight
+figures: the eight PNG files come out **byte-identical** to the released ones; the eight PDF files differ only in the PDF `CreationDate` timestamp they embed (5–7 bytes each) and are identical once that field is normalized.
 
 `docs/FIGURE_TABLE_MAP.md` maps every main-text figure, every Supporting
 Information figure and all 32 Supporting Information tables to the file and the
@@ -202,7 +218,10 @@ bootstrap replicates):
 
 **Data efficiency** — at a 10 % training fraction (72.6 compounds per fold on
 average) direct GMFE is 11.125 against 4.981 for restricted AUClast and 10.362
-against 4.618 for Cmax, that is 2.23-fold and 2.24-fold higher.
+against 4.618 for Cmax, that is 2.23-fold and 2.24-fold higher. Read that
+figure together with limitation 2 below: at this fraction the direct models are
+degenerate. These two endpoints are the only ones for which a direct-regression
+comparator was trained under the revised definitions.
 
 ## Known limitations
 
@@ -210,16 +229,32 @@ These are limitations of the study and of this repository. They are stated
 here, not only in the paper, because they change how the released numbers
 should be read.
 
-**1. The LightGBM hyperparameters are fixed, and that is not a neutral choice.**
-One configuration was selected by Optuna on the pointwise task and then held
-fixed for every model in the comparison, including the direct-regression
-models. Holding hyperparameters constant equalizes the *configuration*; it does
-not equalize *effective model complexity* across two learning tasks with
-different sample sizes, different targets and different label structures. The
-comparison is therefore between two routes **under one fixed configuration**,
-not between two routes each at its own optimum. `min_child_samples = 60` in
-particular is a sensible constraint on ~9,000 pointwise training rows and a
-severe one on a few hundred compound-level labels.
+**1. The LightGBM hyperparameters were selected once, outside the scaffold
+cross-validation, and then held fixed.** In `build/build_02.py` the
+configuration is chosen by Optuna (TPE, 30 trials, seed 42) on the pointwise
+task, minimizing RMSLE on a **single held-out validation fold of an
+independent random compound-level split of all 907 compounds**
+(`utils.random_folds(..., seed = SEED + 1)`, fold 0 held out). The selected
+configuration is then applied unchanged to every model in the study, including
+the direct-regression models.
+
+Two consequences follow, and neither is corrected anywhere in this work.
+
+* **No nested hyperparameter optimization was performed inside the outer
+  scaffold folds.** Because the inner split is a random split over the whole
+  compound set, the compounds used to select the configuration overlap the
+  outer scaffold test folds. Reported out-of-fold performance is therefore not
+  free of hyperparameter-selection influence.
+* Holding the configuration constant equalizes the *configuration*; it does not
+  equalize *effective model complexity* across two learning tasks with
+  different sample sizes, different targets and different label structures. The
+  comparison is between two routes **under one fixed configuration**, not
+  between two routes each at its own optimum. `min_child_samples = 60` in
+  particular is a mild constraint on ~9,000 pointwise training rows and a
+  severe one on a few hundred compound-level labels.
+
+The hyperparameters and the results were not changed to address this, and no
+new tuning was run for the public release.
 
 **2. At the 10 % training fraction the direct-regression models emit a constant
 prediction.** This is not an artifact of reporting; it is in the released
@@ -239,17 +274,18 @@ a general property of direct endpoint regression.
 **3. The two routes do not see the same number of supervision labels.** At full
 data the direct model is fitted on roughly 726 compound-level labels per fold,
 while the pointwise model is fitted on roughly 9,279 observation-level rows —
-about 12.8 labels per compound. Part of the profile route's advantage is simply
-that one profile supplies many training signals. The design equalizes the
-compounds, the folds, the features and the learner; it does not and cannot
-equalize the amount of supervision.
+about 12.8 labels per compound. The design equalizes the compounds, the folds,
+the features and the learner; it does not and cannot equalize the amount of
+supervision. No experiment in this work isolates how much of the observed
+difference this accounts for, so it is a plausible contributor and **not a
+demonstrated cause**.
 
 **4. The two routes are trained on differently normalized targets.** The
 pointwise model predicts dose-normalized log10(C/Dose); the direct models
 predict log10 of the endpoint itself, with log dose supplied as a feature. Dose
-normalization removes a large and easily learned source of variance from the
-pointwise target before fitting. This is a real difference in task difficulty
-that the shared feature matrix does not remove.
+normalization removes a source of variance from the pointwise target before
+fitting, and the shared feature matrix does not remove that difference. As with
+limitation 3, its contribution to the measured gap was not quantified here.
 
 **5. There is an information asymmetry in the observation horizon.** Each
 endpoint is defined on a compound-specific window ending at T_end, the last
@@ -258,8 +294,10 @@ at prediction time: its predicted curve is integrated on a grid that runs to
 each compound's own T_end. The direct models never receive T_end, t_last,
 sampling duration, sampling frequency or any other observed quantity as a
 feature — they must infer the effect of the window from structure and dose
-alone. The profile route is therefore favoured by the way the endpoint is
-defined, independently of how well either route predicts concentration.
+alone. The endpoint definition therefore gives the profile route information the
+direct route does not receive. How much of the measured gap this explains was
+not quantified, so it is stated as an asymmetry in the design rather than as a
+measured cause.
 
 **6. There is no independent external validation.** Every number comes from
 cross-validation within one literature-derived data set. There is no held-out
@@ -271,11 +309,15 @@ as a figure in the source literature.
 
 **7. The data-efficiency result is conditional, and should be quoted that way.**
 It holds for this cohort, these scaffold folds, these features, this learner,
-this fixed hyperparameter configuration, these endpoint definitions and these
-two subsampling seeds. Taken with limitations 1 to 5, the honest reading is
-that *under these conditions* profile-based recovery degrades more slowly than
-direct regression as training compounds are removed — not that profile-based
-recovery is inherently data-efficient.
+this one fixed hyperparameter configuration, these endpoint definitions and
+these two subsampling seeds. The defensible statement is the one in the
+overview: under the evaluated fixed configuration, profile-based recovery gave
+a lower mean GMFE at all examined training fractions, and the largest relative
+differences were at the smallest fraction, where the direct models were
+degenerate. Limitations 1 to 5 describe design asymmetries whose individual
+contributions were not measured. Nothing here establishes that the relative
+advantage grows monotonically as training data are removed, or that
+profile-based recovery is inherently data-efficient.
 
 Two further practical limitations:
 

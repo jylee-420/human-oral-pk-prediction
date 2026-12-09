@@ -1,5 +1,5 @@
 """
-C6_verification.py — Task 01 (Reviewer 1, Comment 6)
+C6_verification.py — revision analysis C6
 Verify the pooled and per-fold scaffold OOF metrics of the original submission's
 primary model (LightGBM, ECFP+Descriptors, 5-fold Bemis–Murcko scaffold CV).
 

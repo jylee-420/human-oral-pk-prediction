@@ -53,7 +53,6 @@ all read-only source files byte-identical after the run,True,
 no model file was written by this script,True,
 sealed manifest unchanged apart from the three long-known fig02 drifts,True,"66 artifacts, drift ['figures/fig02_benchmark.png', 'figures/fig02_benchmark_gmfe.png', 'figures/fig02_parity.png']"
 revision/C6: nothing written during this run,True,2026-12-07 12:01:30
-revision/Matched_Endpoint: nothing written during this run,True,2026-12-07 12:19:14
 revision/Restricted_AUClast: nothing written during this run,True,2026-12-07 13:08:59
 revision/Data_Efficiency_907: nothing written during this run,True,2026-12-07 13:50:20
 revision/C1_Ranking_907: nothing written during this run,True,2026-12-08 05:11:26
