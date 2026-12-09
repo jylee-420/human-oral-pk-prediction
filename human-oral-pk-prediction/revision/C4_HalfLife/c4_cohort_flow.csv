@@ -1,0 +1,6 @@
+reason,n_compounds
+included (adequate log-linear fit),783
+best adjusted R2 below 0.90,115
+fewer than 3 valid observations after Tmax,5
+no observation after Tmax,3
+no candidate segment with a negative terminal slope,1

@@ -1,0 +1,41 @@
+endpoint,endpoint_label,scale,method,fold,n,spearman_rho
+AUCrest,Restricted AUClast,absolute,direct,0,182,0.753235443119
+AUCrest,Restricted AUClast,absolute,direct,1,182,0.826495091466
+AUCrest,Restricted AUClast,absolute,direct,2,181,0.721807744731
+AUCrest,Restricted AUClast,absolute,direct,3,181,0.756072671196
+AUCrest,Restricted AUClast,absolute,direct,4,181,0.763413860428
+AUCrest,Restricted AUClast,absolute,profile,0,182,0.81887092167
+AUCrest,Restricted AUClast,absolute,profile,1,182,0.846163799067
+AUCrest,Restricted AUClast,absolute,profile,2,181,0.773727561573
+AUCrest,Restricted AUClast,absolute,profile,3,181,0.809197984336
+AUCrest,Restricted AUClast,absolute,profile,4,181,0.81571448809
+Cmaxrest,Cmax(0-T_end),absolute,direct,0,182,0.767981678678
+Cmaxrest,Cmax(0-T_end),absolute,direct,1,182,0.84107911632
+Cmaxrest,Cmax(0-T_end),absolute,direct,2,181,0.773291212122
+Cmaxrest,Cmax(0-T_end),absolute,direct,3,181,0.801168114245
+Cmaxrest,Cmax(0-T_end),absolute,direct,4,181,0.8127834845
+Cmaxrest,Cmax(0-T_end),absolute,profile,0,182,0.837664011561
+Cmaxrest,Cmax(0-T_end),absolute,profile,1,182,0.857484100206
+Cmaxrest,Cmax(0-T_end),absolute,profile,2,181,0.785584765143
+Cmaxrest,Cmax(0-T_end),absolute,profile,3,181,0.831838196344
+Cmaxrest,Cmax(0-T_end),absolute,profile,4,181,0.831725877667
+AUCrest_DN,Restricted AUClast / Dose,dose_normalized,direct,0,182,0.348892390102
+AUCrest_DN,Restricted AUClast / Dose,dose_normalized,direct,1,182,0.614759494969
+AUCrest_DN,Restricted AUClast / Dose,dose_normalized,direct,2,181,0.30328183199
+AUCrest_DN,Restricted AUClast / Dose,dose_normalized,direct,3,181,0.503341480654
+AUCrest_DN,Restricted AUClast / Dose,dose_normalized,direct,4,181,0.390864949945
+AUCrest_DN,Restricted AUClast / Dose,dose_normalized,profile,0,182,0.501697469273
+AUCrest_DN,Restricted AUClast / Dose,dose_normalized,profile,1,182,0.624970265673
+AUCrest_DN,Restricted AUClast / Dose,dose_normalized,profile,2,181,0.423485722381
+AUCrest_DN,Restricted AUClast / Dose,dose_normalized,profile,3,181,0.661358346994
+AUCrest_DN,Restricted AUClast / Dose,dose_normalized,profile,4,181,0.533047983324
+Cmaxrest_DN,Cmax(0-T_end) / Dose,dose_normalized,direct,0,182,0.375130258746
+Cmaxrest_DN,Cmax(0-T_end) / Dose,dose_normalized,direct,1,182,0.624379994815
+Cmaxrest_DN,Cmax(0-T_end) / Dose,dose_normalized,direct,2,181,0.3577462993
+Cmaxrest_DN,Cmax(0-T_end) / Dose,dose_normalized,direct,3,181,0.558383703875
+Cmaxrest_DN,Cmax(0-T_end) / Dose,dose_normalized,direct,4,181,0.548707095657
+Cmaxrest_DN,Cmax(0-T_end) / Dose,dose_normalized,profile,0,182,0.531490518358
+Cmaxrest_DN,Cmax(0-T_end) / Dose,dose_normalized,profile,1,182,0.614496431878
+Cmaxrest_DN,Cmax(0-T_end) / Dose,dose_normalized,profile,2,181,0.399046809544
+Cmaxrest_DN,Cmax(0-T_end) / Dose,dose_normalized,profile,3,181,0.634877782607
+Cmaxrest_DN,Cmax(0-T_end) / Dose,dose_normalized,profile,4,181,0.568616846081

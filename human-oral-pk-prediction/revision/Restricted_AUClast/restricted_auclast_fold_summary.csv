@@ -1,0 +1,6 @@
+fold,n_train_compounds,n_test_compounds,n_train_points_pointwise,n_grid_nodes_per_compound
+0,725,182,9257,12
+1,725,182,9302,12
+2,726,181,9309,12
+3,726,181,9247,12
+4,726,181,9281,12

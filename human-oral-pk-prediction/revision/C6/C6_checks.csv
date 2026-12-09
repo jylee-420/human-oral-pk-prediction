@@ -1,0 +1,29 @@
+check,pass,detail
+manifest sha256 results/point_oof_scaffold.parquet,True,key=results/point_oof_scaffold.parquet
+manifest sha256 data/compound_meta.parquet,True,key=data/compound_meta.parquet
+manifest sha256 data/profiles_clean.parquet,True,key=data/profiles_clean.parquet
+manifest sha256 results/table02_models.csv,True,key=results/table02_models.csv
+"OOF rows = 11,599",True,n=11599
+OOF compounds = 907,True,n=907
+every OOF compound has a scaffold fold,True,
+all values finite,True,
+re-derived target rows/order match OOF,True,profiles after filter=11599
+obs == log10(CONC/Dose) (dose-normalized log10),True,max|diff|=0.00e+00
+logdose == log10(Dose),True,max|diff|=0.00e+00
+logt == log10(TIME),True,max|diff|=0.00e+00
+fold_scaffold reproduced by utils.scaffold_folds,True,
+"SI XLSX Pointwise_OOF_Scaffold == parquet (ids, fold, obs, pred)",True,
+table02 LightGBM/scaffold R2_log == recomputed R2log,True,0.633124014 vs 0.633124014
+table02 LightGBM/scaffold GMFE == recomputed GMFE,True,4.298592915 vs 4.298592915
+table02 LightGBM/scaffold RMSLE == recomputed RMSLE_ln,True,1.927609466 vs 1.927609466
+table02 within2x == recomputed,True,0.329166307 vs 0.329166307
+utils.rmsle uses natural log (== RMSLE_ln),True,utils.rmsle=1.927609
+concentration scale vs manuscript R2log (0.633),True,0.633124
+concentration scale vs manuscript GMFE (4.30),True,4.298593
+concentration scale vs manuscript RMSLE (1.93),True,1.927609
+concentration scale vs manuscript within 2-fold (33%),True,32.916631
+concentration scale vs Excel pooled R2log (0.633124),True,0.633124
+concentration scale vs Excel pooled GMFE (4.298593),True,4.298593
+Excel fold mean R2log (0.632672),True,0.632672
+Excel fold SD R2log ddof=1 (0.013019),True,0.013019
+"fold n_obs sum = 11,599 and n_compounds sum = 907",True,

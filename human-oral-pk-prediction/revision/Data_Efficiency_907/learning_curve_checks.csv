@@ -1,0 +1,27 @@
+check,pass,detail
+"Task 02-A2 cohort carried over: 907 compounds, no exclusions",True,907 of 907
+scaffold fold assignment identical to the frozen compound_meta column,True,
+pointwise training pool == 11599 points (original filter),True,11599
+training fractions match build_09.py:152,True,"[0.1, 0.2, 0.35, 0.6, 1.0]"
+subsampling seeds match build_09.py:152,True,"[0, 1]"
+T_end reconstructed at full precision agrees with the stored Task 02-A2 value within its 6-digit precision (rtol 5e-06),True,max rel diff 4.244e-06
+observed endpoints use the Task 02-A2 definition and agree with its stored values within 6-digit precision (rtol 5e-06),True,AUCrest: 4.675e-06 ; Cmaxrest: 4.682e-06
+stored Task 02-A2 observed and OOF files carry the same observed endpoint,True,
+all observed endpoint values finite and > 0,True,
+"every T_end within (0.25, 72] h",True,min 2.497 max 72
+direct input width == ECFP bits + physchem + 1 dose column (no new feature),True,"(907, 2055)"
+no grid node exceeds 72 h,True,max 72 h
+every grid ends exactly at that compound's T_end,True,
+cohort covers every compound (in_cohort all True),True,
+no training compound appears in its own test fold,True,
+no test-fold concentration point entered pointwise training,True,
+test compound set identical across every fraction and seed,True,
+direct and profile routes used the same training compounds in every run,True,both receive the same tr_c built from one rng.choice draw
+at 100 % the two seeds select an identical subset (not independent repeats),True,
+all predictions finite and > 0 (no missing predictions anywhere),True,missing total 0
+both routes scored on the same valid compounds in every run,True,
+"each (fraction, seed) evaluates all 907 compounds exactly once per endpoint",True,
+100 % pooled OOF GMFE reproduces Task 02-A2 (rtol 1e-6),True,AUCrest_direct: 4.480490 vs 4.480490 ; AUCrest_profile: 3.708616 vs 3.708616 ; Cmaxrest_direct: 3.698902 vs 3.698902 ; Cmaxrest_profile: 3.418233 vs 3.418233
+100 % per-compound predictions reproduce the stored Task 02-A2 OOF within its 6-digit precision (rtol 5e-06),True,AUCrest_direct: 4.395e-06 ; AUCrest_profile: 4.476e-06 ; Cmaxrest_direct: 4.651e-06 ; Cmaxrest_profile: 4.864e-06
+every reported GMFE recomputable from the saved per-compound predictions,True,50 runs x 2 endpoints x 2 routes
+pooled GMFE and fold-mean GMFE reported in separate files and never mixed,True,learning_curve_pooled_metrics.csv vs learning_curve_summary.csv

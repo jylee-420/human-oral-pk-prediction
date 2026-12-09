@@ -1,0 +1,15 @@
+param,feature,spearman_rho,p_value,significant
+AUClast,NN_Tanimoto,0.05,0.13,False
+AUClast,kNN5_Tanimoto,0.045,0.18,False
+AUClast,desc_dist,0.023,0.48,False
+AUClast,grid_cover,-0.001,0.97,False
+AUClast,shape_reg,-0.021,0.53,False
+AUClast,mech_flag,0.085,0.011,True
+AUClast,[ALL: multivariate R2],0.013,,False
+Cmax,NN_Tanimoto,0.054,0.11,False
+Cmax,kNN5_Tanimoto,0.043,0.2,False
+Cmax,desc_dist,0.009,0.78,False
+Cmax,grid_cover,0.004,0.91,False
+Cmax,shape_reg,0.003,0.94,False
+Cmax,mech_flag,0.067,0.045,True
+Cmax,[ALL: multivariate R2],0.011,,False

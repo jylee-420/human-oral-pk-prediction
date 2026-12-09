@@ -1,0 +1,84 @@
+index,check,result,detail
+1,compound_meta rows == 907,PASS,907
+2,no duplicate compound_id,PASS,0 duplicates
+3,frozen scaffold fold assignment unchanged (182/182/181/181/181),PASS,"[182, 182, 181, 181, 181]"
+4,"Task 02-A2 cohort, Task 04 cohort and compound_meta hold the same 907 IDs",PASS,"cohort 907, Task 04 907, OOF 907"
+5,"all per-compound joins are keyed on compound_id, never on row order",PASS,every external table is set_index('compound_id') / reindex(IDS) before use
+6,raw DOSE agrees with compound_meta Dose,PASS,exact equality on all 907
+7,"T_end defined for all 907 compounds (Task 02-A2 definition, no new definition)",PASS,"min 2.4973 h, max 72.0000 h"
+8,T_end never exceeds the 72 h analysis horizon,PASS,max 72.000000 h
+9,reconstructed T_end agrees with the stored Task 02-A2 value within %.6g storage precision,PASS,max relative difference 4.244e-06
+10,"T_end also agrees with the value Task 04 used, within Task 04's %.12g storage precision",PASS,"max relative difference 4.847e-12; 12 significant digits allow up to ~5e-12, so this is storage rounding, not a differing definition"
+11,T_end exceeds the first grid node for every compound,PASS,min T_end 2.4973 h vs node 1 at 0.25 h
+12,observed Restricted AUClast reproduces the stored Task 02-A2 reference within %.6g storage precision,PASS,max relative difference 4.675e-06 over 907 compounds
+13,observed Cmax reproduces the stored Task 02-A2 reference within %.6g storage precision,PASS,max relative difference 4.682e-06 over 907 compounds
+14,"observed Cmax equals Task 04's w72 Cmax (same window, same raw data) within Task 04's %.12g storage precision",PASS,"max relative difference 4.642e-12; 12 significant digits allow up to ~5e-12, so this is storage rounding, not a differing window"
+15,observed Tmax uses Task 04's last-Tmax tie rule and matches Task 04 exactly,PASS,max absolute difference 4.990e-11 h
+16,compounds whose observed Tmax is 0 h are identified and excluded from the Tmax GMFE only (never replaced by a small positive number),PASS,"3 compounds: [35, 535, 1134] (abrocitinib, isavuconazole, warfarin)"
+17,observed AUC and Cmax are positive and finite for all 907 compounds,PASS,
+18,"observed half-life reference and its eligibility flag are taken from Task 04 unchanged, identical for all three grids",PASS,783 reference-eligible compounds
+19,every reference-eligible compound has a positive finite observed half-life,PASS,
+20,observed half-life was not recomputed in this task,PASS,"c4_halflife_percompound.csv columns obs_t_half / obs_valid are read, not rebuilt"
+21,"direct-regression GMFEs are quoted from Task 02-A2, no direct model trained or re-run here",PASS,"AUClast 4.4805, Cmax 3.6989 (restricted_auclast_metrics.csv)"
+22,"one saved pointwise model per fold was loaded, none trained here",PASS,"folds [0, 1, 2, 3, 4]"
+23,saved booster feature width == ECFP bits + physchem + log10(t) + log10(dose),PASS,"2056 features, expected 2056"
+24,feature matrix width matches the saved boosters exactly,PASS,molecular block 2054 columns + log10(t) + log10(dose)
+25,"feature column order kept as [molecular, log10(Time), log10(Dose)], as in build_02.py:83 and Task 02-A2",PASS,"log10(Time) is column 2054, log10(Dose) column 2055 in both"
+26,"molecular features and dose are the frozen ones, not rebuilt with new options",PASS,"U.build_features(""ECFP+Descriptors"", cm) and log10(compound_meta.Dose)"
+27,every compound is scored only by the model of the fold it was held out in,PASS,predict_curve uses boosters[fold_scaffold[i]]
+28,Grid-8: every compound has exactly 8 nodes,PASS,8 nodes x 907 compounds
+29,Grid-8: first node is exactly 0.25 h for every compound,PASS,
+30,Grid-8: last node is exactly T_end for every compound,PASS,
+31,Grid-8: every node is strictly ascending in time,PASS,
+32,Grid-8: no query time exceeds 72 h,PASS,max node 72.000000 h
+33,Grid-12: every compound has exactly 12 nodes,PASS,12 nodes x 907 compounds
+34,Grid-12: first node is exactly 0.25 h for every compound,PASS,
+35,Grid-12: last node is exactly T_end for every compound,PASS,
+36,Grid-12: every node is strictly ascending in time,PASS,
+37,Grid-12: no query time exceeds 72 h,PASS,max node 72.000000 h
+38,Grid-16: every compound has exactly 16 nodes,PASS,16 nodes x 907 compounds
+39,Grid-16: first node is exactly 0.25 h for every compound,PASS,
+40,Grid-16: last node is exactly T_end for every compound,PASS,
+41,Grid-16: every node is strictly ascending in time,PASS,
+42,Grid-16: no query time exceeds 72 h,PASS,max node 72.000000 h
+43,the three conditions share identical start and end times per compound; only the node count differs,PASS,checked for all 907 compounds
+44,predicted-profile rows == 907 x (8 + 12 + 16),PASS,"32652 rows, expected 32652"
+45,no predicted concentration is non-finite or non-positive,PASS,min 0.0001715 ng/mL
+46,all predicted AUC and Cmax values are positive and finite in all three conditions,PASS,no compound dropped for an invalid prediction
+47,at the two query times shared by all three grids (0.25 h and T_end) the predicted concentration is identical across conditions,PASS,max absolute difference 0.000e+00 ng/mL
+48,"re-querying the model at the same times reproduces the stored concentrations bit for bit (prediction depends on the query time, not on the grid it belongs to)",PASS,"compound 310, 8 nodes"
+49,Grid-12 Restricted AUClast GMFE reproduces Task 02-A2 (3.7086),PASS,recomputed 3.708616 vs stored 3.708616 (difference -2.28e-07)
+50,Grid-12 Cmax GMFE reproduces Task 02-A2 (3.4182),PASS,recomputed 3.418233 vs stored 3.418233 (difference +8.41e-08)
+51,Grid-12 evaluates the same 907 compounds as Task 02-A2,PASS,907 compounds
+52,per-compound Grid-12 predicted AUC reproduces the stored Task 02-A2 OOF value within %.6g storage precision,PASS,max relative difference 4.476e-06
+53,per-compound Grid-12 predicted Cmax reproduces the stored Task 02-A2 OOF value within %.6g storage precision,PASS,max relative difference 4.864e-06
+54,Grid-12 query times reproduce the stored Task 02-A2 prediction grid within %.6g storage precision,PASS,"10884 rows, max |dt| 5.000e-05 h"
+55,"observed AUC and Cmax references are the same objects in all three conditions, never recomputed per grid",PASS,obs_auc / obs_cmax are built once in section 1
+56,"linear trapezoidal integration with (0, 0) prepended, as in Task 02-A2",PASS,"np.trapz(np.r_[0, conc], np.r_[0, grid]) for every condition"
+57,Grid-12 predicted-valid half-life count reproduces Task 04 Analysis B (681),PASS,681
+58,Grid-12 both-valid half-life count reproduces Task 04 Analysis B (590),PASS,590
+59,per-compound Grid-12 predicted half-life equals Task 04's value,PASS,max absolute difference 3.430e-10 h over 681 compounds with both values
+60,"Grid-12 group half-life GMFEs and both-valid counts reproduce Task 04 Analysis B (221/1.933, 158/1.961, 211/1.773)",PASS,short n=221 GMFE 1.9327 (Task 04 1.9327); intermediate n=158 GMFE 1.9605 (Task 04 1.9605); long n=211 GMFE 1.7728 (Task 04 1.7728)
+61,Task 04 Analysis C (24 h / 48 h paired horizons) is NOT mixed into this baseline,PASS,"Analysis C used a fixed horizon for every compound; the Grid-12 baseline here uses each compound's own T_end, as Analysis B did"
+62,half-life common-valid subset is the intersection of the observed-valid set and the three predicted-valid sets,PASS,397 compounds of 783 reference-eligible
+63,pooled GMFE and fold-mean GMFE are reported in separate columns and never substituted for one another,PASS,pooled_GMFE vs fold_mean_GMFE / fold_sd_GMFE (SD with ddof=0)
+64,fold GMFEs cover all five scaffold folds for every endpoint and condition,PASS,
+65,every reported GMFE reproduces an independent recomputation from the per-compound values,PASS,"10 ** mean|log10(pred/obs)|, recomputed row by row"
+66,relative-change table uses the 12-node condition as the denominator in every row,PASS,GMFE change is exactly 0 % at 12 nodes by construction
+67,GMFE change (%) equals 100 x (GMFE_N - GMFE_12) / GMFE_12 for every row,PASS,
+68,"direct-regression comparison is restricted to AUC and Cmax, the two endpoints whose direct target definition matches this reference",PASS,"Tmax and half-life are excluded: the original direct models targeted pkr::NCA TMAX / LAMZHL, a different quantity"
+69,"stored direct OOF predictions were read, not modified",PASS,"recomputed direct GMFE AUC 4.480490, Cmax 3.698902"
+70,half-life failure reasons are recorded and account for every invalid prediction in all three conditions,PASS,"8 nodes: valid 565, adjR2 313, few points 28, no post-Tmax 1, no negative slope 0; 12 nodes: valid 681, adjR2 221, few points 4, no post-Tmax 0, no negative slope 1; 16 nodes: valid 710, adjR2 193, few points 3, no post-Tmax 0, no negative slope 1"
+71,prediction coverage denominator is the fixed 783-compound reference-eligible cohort; end-to-end coverage denominator is 907,PASS,
+72,no imputed half-life: every scored pair has two finite positive values,PASS,
+73,"predicted Tmax is taken from the prediction grid alone; no observed Tmax, slope or half-life enters the predicted terminal-segment choice",PASS,"terminal_fit(grid, conc) receives only the predicted curve"
+74,common-valid half-life GMFEs are computed on one identical compound set in all three conditions,PASS,397 compounds
+75,per-compound table holds 907 x 3 conditions x 4 endpoints rows,PASS,"10884 rows, expected 10884"
+76,per-compound validity flags agree with the counts used in the metric table,PASS,
+77,two new figures were written into study/revision/C5_Grid_Sensitivity/ only; no existing figure was touched,PASS,"fig_c5_grid_sensitivity.{png,pdf}, fig_c5_halflife_coverage.{png,pdf}"
+78,"every endpoint and every grid condition appears in the figures, including the ones that do not favour the submitted setting",PASS,"4 panels x 3 node counts, all GMFEs annotated"
+79,every read-only input file is byte-identical before and after this run,PASS,"15 files, SHA-256 unchanged"
+80,the 66 manifest-sealed artifacts are unchanged except the three long-known fig02 drifts,PASS,"3 drifted: ['figures/fig02_benchmark.png', 'figures/fig02_benchmark_gmfe.png', 'figures/fig02_parity.png']"
+81,all new files were written inside study/revision/C5_Grid_Sensitivity/,PASS,"15 files: ['c5_grid12_baseline_reproduction.csv', 'c5_grid_checks.csv', 'c5_grid_direct_comparison.csv', 'c5_grid_fold_metrics.csv', 'c5_grid_halflife_common_valid.csv', 'c5_grid_halflife_coverage.csv', 'c5_grid_metrics.csv', 'c5_grid_percompound.csv', 'c5_grid_predicted_profiles.csv', 'c5_grid_relative_change.csv', 'c5_grid_sensitivity.py', 'fig_c5_grid_sensitivity.pdf', 'fig_c5_grid_sensitivity.png', 'fig_c5_halflife_coverage.pdf', 'fig_c5_halflife_coverage.png']"
+82,no model file was written in this task,PASS,no LightGBM booster saved; the five Task 02-A2 boosters were only read
+83,"manuscript, Supporting Information and response letter were not touched",PASS,this script writes only into its own output folder

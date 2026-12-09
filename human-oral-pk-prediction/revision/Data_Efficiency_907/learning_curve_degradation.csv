@@ -1,0 +1,3 @@
+endpoint,direct_degradation_ratio_10pct_over_100pct,profile_degradation_ratio_10pct_over_100pct,GMFE_ratio_at_10pct,GMFE_ratio_at_100pct,ratio_at_10pct_exceeds_100pct,reduction_at_10pct_pct,reduction_at_100pct_pct,reduction_at_10pct_exceeds_100pct,profile_better_at_10pct,orig_direct_degradation_ratio,orig_profile_degradation_ratio
+AUCrest,2.453528,1.335878,2.233707,1.216192,True,55.231377,17.776129,True,True,2.375519,1.318396
+Cmaxrest,2.784130,1.340484,2.243909,1.080382,True,55.434916,7.440164,True,True,2.766756,1.340116

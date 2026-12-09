@@ -1,0 +1,4 @@
+n_nodes,n_cohort,n_reference_eligible,n_pred_valid_of_907,n_pred_valid_among_eligible,n_both_valid,prediction_coverage_pct,end_to_end_coverage_pct,GMFE_own_valid,n_fail_adj_r2,n_fail_too_few_points,n_fail_no_post_tmax,n_fail_no_negative_slope,median_pred_n_terminal_pts,median_pred_t_half_own_valid,median_obs_t_half_own_valid
+8,907,783,565,489,489,62.4521072797,53.9140022051,1.79177985843,313,28,1,0,4,10.8736669997,7.21331022801
+12,907,783,681,590,590,75.3512132822,65.0496141125,1.8810865645,221,4,0,1,5,11.5688952193,7.37181040292
+16,907,783,710,616,616,78.6717752235,67.9162072767,1.82145135609,193,3,0,1,8,10.6839850838,7.66325185337

@@ -1,0 +1,70 @@
+check,pass,detail
+Task 02-A2 OOF rows == 907,True,907
+no duplicate compound_id in OOF,True,0 duplicates
+compound_meta rows == 907,True,907
+cohort file reports 907 included compounds,True,907
+OOF / observed / cohort / compound_meta share the same compound IDs,True,
+merge preserved 907 rows,True,907
+"fold assignment identical in OOF, cohort file and compound_meta",True,
+compound names identical in cohort file and compound_meta,True,
+fold sizes unchanged (182/182/181/181/181),True,"[182, 182, 181, 181, 181]"
+T_end identical in OOF and observed file (exact),True,
+observed endpoints identical in OOF and observed file (exact),True,
+all Task 02-A2 validity flags are True,True,"AUC 907, Cmax 907"
+every dose is finite and strictly positive,True,"min 0.00075, max 12000"
+dose agrees with the raw profiles DOSE column (the dose Task 02-A2 used),True,
+raw profiles carry exactly one distinct DOSE per compound,True,1
+dose unit is the single unified mg scale of compound_meta (no per-compound unit column),True,
+stored observed endpoints are absolute (match frozen absolute NCA values),True,"Cmax 905/907 == compound_meta.Cmax, AUC 653/907 == compound_meta.AUClast"
+exactly one compound has no original AUClast (the one Task 02-A2 newly computed),True,compound_id [1169]
+no compound has Restricted AUClast above the original AUClast,True,max ratio 1.000000000
+Restricted AUClast: all values finite and strictly positive,True,
+Cmax(0-T_end): all values finite and strictly positive,True,
+Restricted AUClast / Dose: all values finite and strictly positive,True,
+Cmax(0-T_end) / Dose: all values finite and strictly positive,True,
+"AUCrest_DN[obs] == AUCrest[obs] / Dose, applied exactly once",True,max relative round-trip error 2.220e-16
+AUCrest[obs] left on the absolute scale (not divided by dose),True,
+"AUCrest_DN[direct] == AUCrest[direct] / Dose, applied exactly once",True,max relative round-trip error 2.220e-16
+AUCrest[direct] left on the absolute scale (not divided by dose),True,
+"AUCrest_DN[profile] == AUCrest[profile] / Dose, applied exactly once",True,max relative round-trip error 2.220e-16
+AUCrest[profile] left on the absolute scale (not divided by dose),True,
+"Cmaxrest_DN[obs] == Cmaxrest[obs] / Dose, applied exactly once",True,max relative round-trip error 2.220e-16
+Cmaxrest[obs] left on the absolute scale (not divided by dose),True,
+"Cmaxrest_DN[direct] == Cmaxrest[direct] / Dose, applied exactly once",True,max relative round-trip error 2.220e-16
+Cmaxrest[direct] left on the absolute scale (not divided by dose),True,
+"Cmaxrest_DN[profile] == Cmaxrest[profile] / Dose, applied exactly once",True,max relative round-trip error 2.220e-16
+Cmaxrest[profile] left on the absolute scale (not divided by dose),True,
+"Spearman(AUCrest, direct) == Pearson on average ranks",True,0.766969 vs 0.766969
+"Spearman(AUCrest, profile) == Pearson on average ranks",True,0.811780 vs 0.811780
+"Spearman(Cmaxrest, direct) == Pearson on average ranks",True,0.801552 vs 0.801552
+"Spearman(Cmaxrest, profile) == Pearson on average ranks",True,0.825383 vs 0.825383
+"Spearman(AUCrest_DN, direct) == Pearson on average ranks",True,0.434303 vs 0.434303
+"Spearman(AUCrest_DN, profile) == Pearson on average ranks",True,0.546487 vs 0.546487
+"Spearman(Cmaxrest_DN, direct) == Pearson on average ranks",True,0.489224 vs 0.489224
+"Spearman(Cmaxrest_DN, profile) == Pearson on average ranks",True,0.544194 vs 0.544194
+AUCrest: rank 1 is the lowest observed value,True,min rank 1.0
+Cmaxrest: rank 1 is the lowest observed value,True,min rank 1.0
+AUCrest_DN: rank 1 is the lowest observed value,True,min rank 1.0
+Cmaxrest_DN: rank 1 is the lowest observed value,True,min rank 1.0
+pooled and fold-mean Spearman are stored in separate columns,True,
+bootstrap index stream is reproducible from seed 42,True,
+every bootstrap replicate yielded a defined Spearman correlation,True,0 undefined of 12000
+all bootstrap CIs bracket the point estimate,True,
+quartile size k == ceil(0.25 * 907) == 227,True,227
+observed and predicted quartiles all have exactly k members,True,
+"top and bottom quartiles never overlap (k = 227, N = 907)",True,
+recovery == 100 * overlap / k for every row,True,
+random baseline == 100 * k / N,True,25.0276 %
+enrichment factor == recovery / random baseline,True,
+precision equals recall here (observed and predicted set sizes are equal),True,
+per-compound table holds 907 rows per endpoint (4 endpoints),True,3628
+every per-compound row is flagged as a valid evaluation,True,3628
+quartile membership counts in the per-compound table equal k,True,
+Task 02-A2 / compound_meta source files byte-identical after the run,True,
+no new model was trained (no model file written by this script),True,
+sealed manifest unchanged apart from the three long-known fig02 drifts,True,"66 artifacts, drift ['figures/fig02_benchmark.png', 'figures/fig02_benchmark_gmfe.png', 'figures/fig02_parity.png']"
+revision/C6: nothing written during this run,True,2026-12-07 12:01:30
+revision/Matched_Endpoint: nothing written during this run,True,2026-12-07 12:19:14
+revision/Restricted_AUClast: nothing written during this run,True,2026-12-07 13:08:59
+revision/Data_Efficiency_907: nothing written during this run,True,2026-12-07 13:50:20
+Task 02-A2 GMFEs read back from file (context for the report),True,AUCrest direct 4.4805 / profile 3.7086; Cmaxrest direct 3.6989 / profile 3.4182

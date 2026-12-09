@@ -1,0 +1,31 @@
+check,pass,detail
+compound_meta rows == 907,True,907
+pointwise training rows == 11599 (original filter),True,11599
+raw profiles have no BLQ/LLOQ column,True,"['CONC', 'DOSE', 'FORM', 'ID', 'TIME']"
+raw DOSE agrees with compound_meta Dose,True,
+"no duplicated (ID, TIME) rows in raw",True,0
+no negative or missing raw CONC/TIME,True,
+every compound has a finite T_end,True,missing 0
+T_end never exceeds the 72 h cap,True,
+cohort criteria evaluated before any model fit,True,907 compounds
+all observed Restricted AUClast finite and > 0,True,
+all observed Cmax(0-T_end) finite and > 0,True,
+direct feature matrix width == ECFP bits + physchem + 1 dose column,True,"(907, 2055)"
+no T_end / tlast / n_obs column added to the direct inputs,True,
+fold assignment taken from the frozen compound_meta column,True,"[0, 1, 2, 3, 4]"
+"physchem z-scoring is computed over all 907 (original behaviour, noted as a leak)",True,utils.physchem_matrix l.79-86
+every grid has exactly 12 nodes,True,
+every grid starts at 0.25 h,True,
+every grid ends exactly at that compound's T_end,True,
+no grid node exceeds 72 h,True,max node 72 h
+no compound appears in both the train and test side of a fold,True,
+no test-fold concentration point entered pointwise training,True,
+test folds partition the cohort exactly,True,907
+the two routes use identical per-fold training compounds,True,both derive tr_c from in_cohort & (fold_scaffold != k)
+no predicted-profile query time exceeds 72 h,True,72 h
+no missing/non-finite direct prediction (AUCrest),True,0
+no missing/non-finite profile prediction (AUCrest),True,0
+no missing/non-finite direct prediction (Cmaxrest),True,0
+no missing/non-finite profile prediction (Cmaxrest),True,0
+both routes scored on the same compounds (AUCrest),True,907
+both routes scored on the same compounds (Cmaxrest),True,907

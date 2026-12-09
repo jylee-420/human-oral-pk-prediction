@@ -1,0 +1,7 @@
+feature,mean_abs_shap,direction,effect
+TPSA,0.2936,1.0,higher -> more exposure
+MW,0.1252,-1.0,higher -> less exposure
+HBA,0.1104,-1.0,higher -> less exposure
+HBD,0.107,-1.0,higher -> less exposure
+nRotB,0.0918,-1.0,higher -> less exposure
+cLogP,0.0915,-1.0,higher -> less exposure

@@ -1,0 +1,5 @@
+model,R2_log
+shape template only,0.52
+structure scalar + template (structure-only),0.586
+full pointwise champion,0.633
+oracle scalar + template (upper bound),0.918

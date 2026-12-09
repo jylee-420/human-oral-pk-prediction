@@ -1,0 +1,13 @@
+metric,h24,h48,kind,value
+Eligible compounds,298,298,by_horizon,
+Valid predicted half-life,267,262,by_horizon,
+Prediction coverage (%),89.5973154362,87.9194630872,by_horizon,
+GMFE among own valid predictions,2.43042730471,1.77310488192,by_horizon,
+Common-valid compound count,237,237,by_horizon,
+GMFE on the common-valid subset,2.38008059403,1.77334766982,by_horizon,
+Mean |log10 FE| on the common-valid subset,0.376591663337,0.248793888607,by_horizon,
+"GMFE difference (48 h - 24 h), common-valid",,,paired,-0.606732924211
+"GMFE ratio (24 h / 48 h), common-valid",,,paired,1.34213986041
+"Mean |log10 FE| difference (48 h - 24 h), common-valid",,,paired,-0.12779777473
+Compounds with smaller error at 48 h,,,paired,188
+Share with smaller error at 48 h (%),,,paired,79.3248945148

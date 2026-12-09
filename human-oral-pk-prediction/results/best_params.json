@@ -1,0 +1,15 @@
+{
+  "best_rep": "ECFP+Descriptors",
+  "params": {
+    "lgbm": {
+      "n_estimators": 450,
+      "learning_rate": 0.035282409892941805,
+      "num_leaves": 63,
+      "min_child_samples": 60,
+      "subsample": 0.8782896129257934,
+      "colsample_bytree": 0.6236519796735124,
+      "reg_lambda": 0.0875713883557944
+    }
+  },
+  "inner_rmsle": 1.635910813958229
+}

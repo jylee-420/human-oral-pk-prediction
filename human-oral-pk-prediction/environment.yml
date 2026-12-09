@@ -1,0 +1,32 @@
+# Conda environment for this repository.
+#
+# PROVENANCE NOTE.  No environment file was used for the original run; the
+# environment was built by hand and its package versions were recorded
+# afterwards (results/manifest.json, results/table06_package_versions.csv).
+# This file was written for the public release and pins exactly those recorded
+# versions.  Packages whose versions were not recorded (pyarrow, shap, jupyter,
+# nbconvert) are left unpinned.  Solving this file therefore reproduces the
+# recorded versions but is not itself the environment specification that was
+# used at the time.
+name: human-oral-pk
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11.3
+  - pip
+  - pip:
+      - numpy==1.26.3
+      - pandas==2.2.3
+      - scipy==1.16.3
+      - scikit-learn==1.8.0
+      - lightgbm==4.6.0
+      - xgboost==1.7.3
+      - matplotlib==3.7.1
+      - rdkit==2025.03.2
+      - optuna==4.7.0
+      - torch==2.7.0
+      - transformers==4.38.0
+      - pyarrow
+      - shap
+      - jupyter
+      - nbconvert

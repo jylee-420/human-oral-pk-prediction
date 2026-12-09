@@ -1,0 +1,18 @@
+quantity,value
+compounds analysed,907
+sampling criterion met within 72 h (>=3 valid post-Tmax obs),899
+"log-linear adequacy met within 72 h (>=3 contiguous, negative slope, adj R2 >= 0.90)",783
+failed: fewer than 3 valid post-Tmax observations,8
+failed: no candidate segment with a negative terminal slope,1
+failed: best adjusted R2 below 0.90,115
+failed: no contiguous trailing segment after Tmax,0
+sampling criterion met over the full recorded interval,906
+log-linear adequacy met over the full recorded interval,775
+adequate over the full interval but NOT within 72 h,33
+observed half-life median (h),8.11684778306
+observed half-life Q1 (h),3.90229282145
+observed half-life Q3 (h),15.9200705516
+selected terminal points: median,8
+selected terminal points: min,3
+selected terminal points: max,21
+selected terminal points == 3 (minimum possible),37

@@ -1,0 +1,11 @@
+endpoint,statistic,point_estimate,CI_lo,CI_hi,n_valid_compounds,n_bootstrap,seed,p_value,p_value_method
+AUCrest,direct_GMFE,4.480490,4.123690,4.889411,907,3000,42,,
+AUCrest,profile_GMFE,3.708616,3.443892,4.009395,907,3000,42,,
+AUCrest,GMFE_difference_profile_minus_direct,-0.771875,-1.028556,-0.530551,907,3000,42,,
+AUCrest,GMFE_ratio_direct_over_profile,1.208130,1.140525,1.280925,907,3000,42,,
+AUCrest,mean_log10FE_difference_profile_minus_direct,-0.082114,-0.107524,-0.057105,907,3000,42,0.000000,"2 * min(P(diff<=0), P(diff>=0)) over bootstrap replicates of the paired mean |log10 FE| difference"
+Cmaxrest,direct_GMFE,3.698902,3.439018,4.001859,907,3000,42,,
+Cmaxrest,profile_GMFE,3.418233,3.189471,3.671250,907,3000,42,,
+Cmaxrest,GMFE_difference_profile_minus_direct,-0.280669,-0.484950,-0.088187,907,3000,42,,
+Cmaxrest,GMFE_ratio_direct_over_profile,1.082109,1.025405,1.144662,907,3000,42,,
+Cmaxrest,mean_log10FE_difference_profile_minus_direct,-0.034271,-0.058677,-0.010896,907,3000,42,0.004000,"2 * min(P(diff<=0), P(diff>=0)) over bootstrap replicates of the paired mean |log10 FE| difference"

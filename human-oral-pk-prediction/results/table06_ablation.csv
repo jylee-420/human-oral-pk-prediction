@@ -1,0 +1,5 @@
+ablation,magnitude_R2,shape_R2
+time-only,-0.012,0.472
+time+dose,-0.076,0.485
+permuted mol,-0.284,0.456
+full,0.25,0.539

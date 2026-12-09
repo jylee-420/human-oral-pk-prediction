@@ -1,0 +1,4 @@
+group,n,exposure_within2fold_%,exposure_GMFE
+all,907,32.3,3.98
+non-flagged,783,33.3,3.8
+mechanistic flag (prodrug/low-F),124,25.8,5.34

@@ -1,0 +1,5 @@
+param,group,n,curve_GMFE,direct_GMFE,curve_medFE,direct_medFE,curve_win_pct
+AUClast,flagged,124,4.77,6.79,4.27,5.0,63.0
+AUClast,normal,782,4.14,4.5,2.92,3.3,53.0
+Cmax,flagged,124,3.86,5.0,3.05,3.81,59.0
+Cmax,normal,782,3.35,3.54,2.6,2.8,51.0

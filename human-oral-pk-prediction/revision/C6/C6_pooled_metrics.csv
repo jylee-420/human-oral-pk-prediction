@@ -1,0 +1,3 @@
+scale,n_compounds,n_obs,R2log,GMFE,RMSLE_ln,RMSLE_log10,within2fold_pct,within3fold_pct
+concentration,907,11599,0.633124,4.298593,1.927609,0.837150,32.916631,48.340374
+dose_normalized,907,11599,0.344578,4.298593,1.927609,0.837150,32.916631,48.340374

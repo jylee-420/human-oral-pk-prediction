@@ -1,0 +1,59 @@
+check,pass,detail
+compound_meta rows == 907,True,907
+no duplicate compound_id,True,0 dup
+"no duplicate (ID, TIME) in the raw profiles",True,0
+frozen scaffold fold assignment unchanged (182/182/181/181/181),True,"[182, 182, 181, 181, 181]"
+raw DOSE agrees with compound_meta Dose,True,
+T_end defined for all 907 compounds (Task 02-A2 definition),True,"min 2.4973, max 72.0000"
+T_end never exceeds the 72 h analysis horizon,True,max 72.000000
+reconstructed T_end agrees with the stored Task 02-A2 value to %.6g precision,True,max relative difference 4.244e-06
+"duration groups are derived from full-precision raw T_end, never from the %.6g-rounded CSV",True,"3 compounds would change group under the rounded value: [(590, 'linezolid', 47.9999999999999), (613, 'lurasidone', 47.9999999999999), (672, 'mifepristone', 47.9999999999999)]"
+"T_end rounding sensitivity at the group boundaries was quantified, and the boundaries were left unchanged",True,all 3 sit at T_end = 47.9999999999999 h (a digitized 48 h sample); full precision puts them in 'intermediate'
+original half-life GMFEs read from results/table05_recovery.csv,True,"direct 2.47, pointwise(profile) 2.87, factorized 2.98, grid ceiling 1.58"
+original observed half-life is pkr::NCA LAMZHL (build_01.py:35),True,"1 missing in compound_meta, 1 missing in nca_linear"
+"original observed half-life used the FULL recorded interval, not a 72 h cap",True,258 compounds have recorded samples beyond 72 h
+pkr::NCA terminal fit used exactly 3 points for a large share of compounds,True,LAMZNPT == 3 for 311 of 907; R2ADJ >= 0.90 for 806; status != ok for 1
+"original profile-derived half-life came from utils._lambda_z on the fixed 0.25-24 h, 12-node grid (build_05.py:82)",True,"TIME_GRID 0.25-24.0 h, 12 nodes"
+utils._lambda_z applies NO adjusted-R2 threshold (differs from this task),True,"best adjusted R2 wins, with no minimum"
+terminal segments use at least 3 distinct real observation times,True,min 3
+every terminal segment starts strictly after the observed Tmax,True,
+every accepted terminal slope is negative,True,max -0.0062728
+every accepted fit meets adjusted R2 >= 0.90,True,min 0.900015
+terminal segments end at the last observation of the window,True,
+half-life == ln(2) / lambda_z for every accepted fit,True,unit: hours (TIME column is in hours)
+log-linear adequacy is a subset of the sampling criterion,True,
+no artificial t = 0 point was added to any terminal fit,True,
+mutually exclusive exclusion reasons sum to 907,True,907
+"one saved pointwise model per fold was loaded, none trained here",True,"[0, 1, 2, 3, 4]"
+pointwise feature width == ECFP bits + physchem + log(t) + log(dose),True,2056 features
+"feature column order is [molecular, log10(time), log10(dose)] as in build_02.py:83 and Task 02-A2",True,"molecular block 2054 columns, then log10(t), then log10(dose)"
+predicted Tmax was taken from the prediction grid alone,True,observed Tmax is used only for the observed fit
+"observed and predicted terminal fits were run independently (no observed slope, Tmax or half-life enters the predicted fit)",True,
+every predicted grid has exactly 12 nodes and ends at T_end,True,10884 rows
+no predicted query time exceeds 72 h,True,max 72.000000 h
+duration groups are mutually exclusive and partition the 907 compounds,True,"{'short': 306, 'intermediate': 264, 'long': 337}"
+recovery coverage denominator is the observed-valid count,True,
+end-to-end coverage denominator is the full group size,True,
+no imputed half-life: every scored compound has both values finite,True,590 scored
+GMFE recomputed independently for group 'short',True,1.9327 (n = 221)
+GMFE recomputed independently for group 'intermediate',True,1.9605 (n = 158)
+GMFE recomputed independently for group 'long',True,1.7728 (n = 211)
+"compounds near the group boundaries (reported, boundaries not adjusted)",True,"186 within 23-25 h, 237 within 47-49 h"
+group GMFE ordering is unchanged under the alternative boundary classification,True,max |GMFE shift| 0.0044
+"eligibility uses only T_end and the observed fit, never a predicted value",True,298 eligible of 337 with T_end >= 48 h
+the same observed half-life reference is used for both horizons,True,"reference recomputed once, in Analysis A, within 72 h"
+paired comparison keeps identical compound IDs in both conditions,True,298
+common-valid subset is exactly the intersection of the two valid sets,True,237
+coverage equals valid count / eligible count,True,
+24 h grid has 12 nodes starting at 0.25 h and ending exactly at 24 h,True,
+48 h grid has 12 nodes starting at 0.25 h and ending exactly at 48 h,True,
+paired bootstrap ran on the common-valid subset with one shared index,True,"n = 237, 3000 replicates, seed 42"
+bootstrap index stream is reproducible from seed 42,True,
+all read-only source files byte-identical after the run,True,
+no model file was written by this script,True,
+sealed manifest unchanged apart from the three long-known fig02 drifts,True,"66 artifacts, drift ['figures/fig02_benchmark.png', 'figures/fig02_benchmark_gmfe.png', 'figures/fig02_parity.png']"
+revision/C6: nothing written during this run,True,2026-12-07 12:01:30
+revision/Matched_Endpoint: nothing written during this run,True,2026-12-07 12:19:14
+revision/Restricted_AUClast: nothing written during this run,True,2026-12-07 13:08:59
+revision/Data_Efficiency_907: nothing written during this run,True,2026-12-07 13:50:20
+revision/C1_Ranking_907: nothing written during this run,True,2026-12-08 05:11:26

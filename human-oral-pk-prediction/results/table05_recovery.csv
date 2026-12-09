@@ -1,0 +1,5 @@
+parameter,direct_GMFE,factorized_GMFE,pointwise_GMFE,grid_ceiling_GMFE
+AUClast,4.76,4.79,4.22,1.38
+Cmax,3.71,3.79,3.41,1.04
+Tmax,1.88,1.94,1.89,1.16
+t_half,2.47,2.98,2.87,1.58

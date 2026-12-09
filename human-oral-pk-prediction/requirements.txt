@@ -1,0 +1,33 @@
+# Package versions of the environment that produced the reported results.
+# Recorded at the time of the frozen pipeline run in
+#   results/manifest.json            ("versions")
+#   results/table06_package_versions.csv
+# and republished as the Software_Versions table of the Supplementary Data.
+#
+# Python itself was 3.11.3 on Linux (glibc 2.31); see environment.yml.
+#
+# Install torch to match your own CUDA build if 2.7.0+cu126 is unavailable.
+# Nothing in the analyses reproduced from stored predictions needs a GPU;
+# torch and transformers are required only for the neural baselines of the
+# model-family benchmark and for the cached ChemBERTa embeddings.
+numpy==1.26.3
+pandas==2.2.3
+scipy==1.16.3
+scikit-learn==1.8.0
+lightgbm==4.6.0
+xgboost==1.7.3
+matplotlib==3.7.1
+rdkit==2025.03.2
+optuna==4.7.0
+torch==2.7.0
+transformers==4.38.0
+
+# --- versions that were NOT recorded for the original run -------------------
+# These are left unpinned deliberately rather than pinned to a guess.
+# pyarrow: Parquet I/O for data/*.parquet and results/*.parquet
+pyarrow
+# shap: SHAP importances in 04_mechanism.ipynb
+shap
+# jupyter / nbconvert: run_pipeline.py executes the notebooks through nbconvert
+jupyter
+nbconvert

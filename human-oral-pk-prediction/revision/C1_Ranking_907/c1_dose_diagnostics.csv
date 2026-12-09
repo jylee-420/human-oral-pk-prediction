@@ -1,0 +1,5 @@
+endpoint,endpoint_label,scale,spearman_dose_vs_observed,spearman_dose_vs_direct,spearman_dose_vs_profile
+AUCrest,Restricted AUClast,absolute,0.722093030479,0.860373687962,0.87256512576
+Cmaxrest,Cmax(0-T_end),absolute,0.744871787241,0.868186285239,0.875207113101
+AUCrest_DN,Restricted AUClast / Dose,dose_normalized,-0.0105156896629,-0.047524481348,0.0238200564575
+Cmaxrest_DN,Cmax(0-T_end) / Dose,dose_normalized,0.00611269059268,-0.0355221492519,0.0502442079379

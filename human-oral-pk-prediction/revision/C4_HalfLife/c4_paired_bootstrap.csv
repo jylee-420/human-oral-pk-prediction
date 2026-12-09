@@ -1,0 +1,6 @@
+statistic,point_estimate,CI_lo,CI_hi,n_bootstrap,seed,n_compounds,boot_p_two_sided,ci_method
+GMFE_24h,2.38008059403,2.20943693626,2.55544079879,3000,42,237,,"percentile (2.5, 97.5), paired compound-level"
+GMFE_48h,1.77334766982,1.67546425676,1.87420176437,3000,42,237,,"percentile (2.5, 97.5), paired compound-level"
+GMFE_difference_48h_minus_24h,-0.606732924211,-0.759399927123,-0.455339749566,3000,42,237,0,"percentile (2.5, 97.5), paired compound-level"
+GMFE_ratio_24h_over_48h,1.34213986041,1.2529274795,1.43251977324,3000,42,237,0,"percentile (2.5, 97.5), paired compound-level"
+mean_abs_log10FE_difference_48h_minus_24h,-0.12779777473,-0.156100624966,-0.097925934375,3000,42,237,0,"percentile (2.5, 97.5), paired compound-level"

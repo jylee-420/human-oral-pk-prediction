@@ -1,0 +1,5 @@
+split,R2_log,GMFE
+scaffold,0.633,4.3
+random,0.634,4.25
+publication (GroupKFold),0.642,4.2
+temporal (>2010),0.581,4.75

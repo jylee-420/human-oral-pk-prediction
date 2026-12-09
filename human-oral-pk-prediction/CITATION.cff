@@ -1,0 +1,56 @@
+cff-version: 1.2.0
+title: >-
+  Analysis code for the prediction of empirical human oral concentration-time
+  profiles from molecular structure
+message: >-
+  If you use this software or the data distributed with it, please cite the
+  paper listed under preferred-citation.
+type: software
+version: 1.0.0
+# TODO (authors): uncomment once the licence is settled; see LICENSE_PENDING.md.
+# license: MIT
+# license-url: "https://opensource.org/licenses/MIT"
+# TODO (authors): set this to the date the repository is actually made public.
+# date-released: "YYYY-MM-DD"
+abstract: >-
+  Code, derived data tables, model outputs and figures for a study of how much
+  of the human oral concentration-time profile can be recovered from molecular
+  structure, oral dose and query time alone, over 907 compounds under
+  compound-level scaffold validation, including the recovery of restricted
+  AUClast, Cmax and terminal half-life from the predicted profile.
+keywords:
+  - human oral pharmacokinetics
+  - concentration-time profile
+  - molecular structure
+  - machine learning
+  - data efficiency
+  - scaffold validation
+authors:
+  - family-names: Lee
+    given-names: Jeongyeon
+    affiliation: >-
+      Department of Bio and Brain Engineering, Korea Advanced Institute of
+      Science and Technology, Daejeon, Republic of Korea
+  - family-names: Kim
+    given-names: Dongsup
+    email: kds@kaist.ac.kr
+    affiliation: >-
+      Department of Bio and Brain Engineering, Korea Advanced Institute of
+      Science and Technology, Daejeon, Republic of Korea
+preferred-citation:
+  type: article
+  title: >-
+    Prediction of Empirical Human Oral Concentration-Time Profiles from
+    Molecular Structure Enables Data-Efficient Parameter Recovery
+  authors:
+    - family-names: Lee
+      given-names: Jeongyeon
+    - family-names: Kim
+      given-names: Dongsup
+  journal: Journal of Chemical Information and Modeling
+  year: 2026
+  notes: >-
+    The manuscript was under revision when this repository was prepared. It is
+    not accepted or published, and no DOI exists yet. Volume, pages and DOI are
+    deliberately left out rather than filled in with placeholders; please check
+    the journal for the final citation.

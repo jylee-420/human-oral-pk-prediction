@@ -1,0 +1,9 @@
+,0
+n_pairs,59.0
+delta_exposure_corr_pearson,0.56
+delta_exposure_corr_spearman,0.398
+direction_accuracy_all,0.593
+direction_accuracy_large_edits,0.63
+median_|delta_exposure|_fold,2.84
+shape_corr_within_MMP_median,0.802
+shape_corr_random_pairs_median,0.659

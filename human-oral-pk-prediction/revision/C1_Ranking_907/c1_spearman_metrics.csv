@@ -1,0 +1,9 @@
+endpoint,endpoint_label,scale,method,n_compounds,spearman_rho_pooled,spearman_rho_fold_mean,spearman_rho_fold_sd_ddof0,spearman_rho_fold_min,spearman_rho_fold_max,n_folds,sd_method
+AUCrest,Restricted AUClast,absolute,direct,907,0.766968862344,0.764204962188,0.0342481374703,0.721807744731,0.826495091466,5,"np.std, ddof=0"
+AUCrest,Restricted AUClast,absolute,profile,907,0.811780323732,0.812734950947,0.0232297319119,0.773727561573,0.846163799067,5,"np.std, ddof=0"
+Cmaxrest,Cmax(0-T_end),absolute,direct,907,0.801552458436,0.799260721173,0.0267883383164,0.767981678678,0.84107911632,5,"np.std, ddof=0"
+Cmaxrest,Cmax(0-T_end),absolute,profile,907,0.825383227061,0.828859390184,0.0236079587875,0.785584765143,0.857484100206,5,"np.std, ddof=0"
+AUCrest_DN,Restricted AUClast / Dose,dose_normalized,direct,907,0.434303429879,0.432228029532,0.11283413829,0.30328183199,0.614759494969,5,"np.std, ddof=0"
+AUCrest_DN,Restricted AUClast / Dose,dose_normalized,profile,907,0.546486728093,0.548911957529,0.0856056899788,0.423485722381,0.661358346994,5,"np.std, ddof=0"
+Cmaxrest_DN,Cmax(0-T_end) / Dose,dose_normalized,direct,907,0.489224050421,0.492869470479,0.106607473043,0.3577462993,0.624379994815,5,"np.std, ddof=0"
+Cmaxrest_DN,Cmax(0-T_end) / Dose,dose_normalized,profile,907,0.544194448507,0.549705677693,0.0834741255175,0.399046809544,0.634877782607,5,"np.std, ddof=0"

@@ -1,0 +1,4 @@
+summary,curve_GMFE,direct_GMFE,curve_win_pct,boot_p_curve_vs_direct,n
+AUClast,4.22,4.76,54.0,0.0,906
+Cmax,3.41,3.71,52.0,0.004,906
+Tmax,1.89,1.88,51.0,0.6647,903

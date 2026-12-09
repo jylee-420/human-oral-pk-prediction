@@ -1,0 +1,13 @@
+endpoint,series,n_distinct,n_tied_values
+AUCrest,obs,907,0
+AUCrest,direct,899,8
+AUCrest,profile,907,0
+Cmaxrest,obs,907,0
+Cmaxrest,direct,900,7
+Cmaxrest,profile,903,4
+AUCrest_DN,obs,907,0
+AUCrest_DN,direct,900,7
+AUCrest_DN,profile,907,0
+Cmaxrest_DN,obs,907,0
+Cmaxrest_DN,direct,900,7
+Cmaxrest_DN,profile,903,4
